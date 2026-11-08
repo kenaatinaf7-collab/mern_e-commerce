@@ -1,0 +1,22 @@
+### Get Test
+GET http://localhost:5000/api/products
+
+### Post Product
+POST http://localhost:5000/api/products
+Content-Type: application/json
+
+{
+  "name": "Dell Core i7 Laptop",
+  "brand": "Dell",
+  "category": "Laptops",
+  "price": 950,
+  "countInStock": 10,
+  "description": "Brand new laptop suitable for work and education.",
+  "specifications": {
+    "ram": "16GB",
+    "storage": "512GB SSD",
+    "processor": "Intel Core i7",
+    "battery": "6 Hours"
+  },
+  "image": "https://example.com/laptop.jpg"
+}
