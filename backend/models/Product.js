@@ -1,61 +1,40 @@
 const mongoose = require('mongoose');
 
+// Schema definition for electronics products
 const productSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: [true, 'Maqaan meeshaa barbaachisaa dha'],
+      required: [true, 'Product name is required'],
       trim: true,
-    },
-    brand: {
-      type: String,
-      required: [true, "Brand meeshaa galchuu dhiisuun hin danda'amu"],
-    },
-    category: {
-      type: String,
-      required: [true, 'Gosa (Category) meeshaa filadhu'],
-      enum: ['Laptops', 'Smartphones', 'Tablets', 'Accessories', 'Audio', 'Gaming'],
     },
     price: {
       type: Number,
-      required: [true, 'Gatii meeshaa galchi'],
-      default: 0,
-    },
-    countInStock: {
-      type: Number,
-      required: true,
-      default: 0,
+      required: [true, 'Product price is required'],
+      min: 0,
     },
     description: {
       type: String,
-      required: true,
-    },
-    // Ispecification meeshaa elektirooniksii bal'inaan
-    specifications: {
-      ram: { type: String, default: '' },
-      storage: { type: String, default: '' },
-      processor: { type: String, default: '' },
-      screenSize: { type: String, default: '' },
-      battery: { type: String, default: '' },
+      required: [true, 'Product description is required'],
     },
     image: {
       type: String,
-      required: [true, 'Fakkii meeshaa galchuun barbaachisaa dha'],
+      required: [true, 'Product image URL is required'],
     },
-    rating: {
-      type: Number,
-      default: 0,
+    category: {
+      type: String,
+      required: [true, 'Product category is required'],
+      default: 'Accessories',
     },
-    numReviews: {
+    countInStock: {
       type: Number,
-      default: 0,
+      default: 10,
+      min: 0,
     },
   },
   {
-    timestamps: true,
+    timestamps: true, // Automatically adds createdAt and updatedAt fields
   }
 );
 
-const Product = mongoose.model('Product', productSchema);
-
-module.exports = Product;
+module.exports = mongoose.model('Product', productSchema);
