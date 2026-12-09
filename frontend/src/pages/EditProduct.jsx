@@ -4,6 +4,7 @@ import axios from "axios";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCurrency } from "../context/CurrencyContext.jsx";
 import "./forms.css";
+import ImageUpload from "../components/ImageUpload.jsx";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 const SPEC_KEYS = ["ram", "storage", "processor", "screenSize", "battery"];
@@ -18,7 +19,7 @@ export default function EditProduct() {
   const [priceCurrency, setPriceCurrency] = useState("USD");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ type: "", text: "" });
-
+<ImageUpload onUploaded={(url) => setForm((prev) => ({ ...prev, image: url }))} />
   // Load the product and fill the form
   useEffect(() => {
     axios

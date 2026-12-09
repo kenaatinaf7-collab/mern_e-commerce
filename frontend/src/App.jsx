@@ -11,8 +11,13 @@ import ProductDetail from "./pages/ProductDetail.jsx";
 import Cart from "./pages/Cart.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
+import ManageOrders from "./pages/ManageOrders.jsx";
+import ManageProducts from "./pages/ManageProducts.jsx";
+import UserDirectory from "./pages/UserDirectory.jsx";
 import MyOrders from "./pages/MyOrders.jsx";
+import Profile from "./pages/Profile.jsx";
 import EditProduct from "./pages/EditProduct.jsx";
+import { About, ReturnPolicy, Disclaimer, Contact, NotFound } from "./pages/InfoPages.jsx";
 
 export default function App() {
   return (
@@ -26,34 +31,24 @@ export default function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/orders" element={<MyOrders />} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route
-            path="/admin"
-            element={
-              <AdminRoute>
-                <AdminDashboard />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/add-product"
-            element={
-              <AdminRoute>
-                <AddProduct />
-              </AdminRoute>
-              
-            }
-          />
+
+          <Route path="/about" element={<About />} />
+          <Route path="/returns" element={<ReturnPolicy />} />
+          <Route path="/disclaimer" element={<Disclaimer />} />
+          <Route path="/contact" element={<Contact />} />
+
+          <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+          <Route path="/admin/orders" element={<AdminRoute><ManageOrders /></AdminRoute>} />
+          <Route path="/admin/products" element={<AdminRoute><ManageProducts /></AdminRoute>} />
+          <Route path="/admin/users" element={<AdminRoute><UserDirectory /></AdminRoute>} />
+          <Route path="/admin/add-product" element={<AdminRoute><AddProduct /></AdminRoute>} />
+          <Route path="/admin/edit-product/:id" element={<AdminRoute><EditProduct /></AdminRoute>} />
+
+          <Route path="*" element={<NotFound />} />
         </Routes>
-        <Route
-  path="/admin/edit-product/:id"
-  element={
-    <AdminRoute>
-      <EditProduct />
-    </AdminRoute>
-  }
-/>
       </main>
       <Footer />
     </>

@@ -11,7 +11,7 @@ const fmt = (n) =>
 
 export function CurrencyProvider({ children }) {
   const [currency, setCurrency] = useState(
-    () => localStorage.getItem("currency") || "USD"
+    () => localStorage.getItem("currency") || "ETB"
   );
 
   const changeCurrency = (c) => {

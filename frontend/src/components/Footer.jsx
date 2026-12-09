@@ -12,6 +12,7 @@ export default function Footer() {
           <Link to="/about">About Us</Link>
           <Link to="/returns">Return Policy</Link>
           <Link to="/disclaimer">Disclaimer</Link>
+          <Link to="/contact">Contact</Link>
         </div>
         <span className="muted footer-copy">
           © {new Date().getFullYear()} ShopNest. All rights reserved.

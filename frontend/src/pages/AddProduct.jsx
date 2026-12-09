@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCurrency } from "../context/CurrencyContext.jsx";
 import "./forms.css";
+import ImageUpload from "../components/ImageUpload.jsx";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -111,6 +112,7 @@ export default function AddProduct() {
           <input type="url" name="image" placeholder="Image URL (https://...)"
             value={formData.image} onChange={handleChange} required />
         </div>
+        <ImageUpload onUploaded={(url) => setFormData((prev) => ({ ...prev, image: url }))} />
 
         {formData.image && (
           <div className="image-preview">

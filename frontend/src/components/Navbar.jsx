@@ -37,7 +37,8 @@ export default function Navbar() {
 
           {user ? (
             <>
-              <span className="muted">Hi, {user.name}</span>
+            <Link to="/profile">Hi, {user.name}</Link>
+              
               <Link to="/orders">My Orders</Link>
               {user.role === "admin" && <Link to="/admin">Admin</Link>}
               <button className="link-danger" onClick={handleLogout}>
