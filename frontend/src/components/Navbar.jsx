@@ -3,12 +3,14 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { useCurrency } from "../context/CurrencyContext.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
+
 export default function Navbar() {
   const { user, logout } = useAuth();
   const { count } = useCart();
   const { currency, changeCurrency } = useCurrency();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
-const { theme, toggleTheme } = useTheme();
+
   const handleLogout = () => {
     logout();
     navigate("/");
@@ -31,22 +33,22 @@ const { theme, toggleTheme } = useTheme();
             onChange={(e) => changeCurrency(e.target.value)}
             aria-label="Currency"
           >
-            <button
-  className="theme-toggle"
-  onClick={toggleTheme}
-  aria-label="Toggle dark or light mode"
-  title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
->
-  {theme === "dark" ? "☀️" : "🌙"}
-</button>
             <option value="USD">USD ($)</option>
             <option value="ETB">ETB (Br)</option>
           </select>
 
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label="Toggle dark or light mode"
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? "☀️" : "🌙"}
+          </button>
+
           {user ? (
             <>
-            <Link to="/profile">Hi, {user.name}</Link>
-              
+              <Link to="/profile">Hi, {user.name}</Link>
               <Link to="/orders">My Orders</Link>
               {user.role === "admin" && <Link to="/admin">Admin</Link>}
               <button className="link-danger" onClick={handleLogout}>
