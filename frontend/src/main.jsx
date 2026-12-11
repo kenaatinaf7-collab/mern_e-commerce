@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
+import { ThemeProvider } from "./context/ThemeContext.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { CurrencyProvider } from "./context/CurrencyContext.jsx";
 import { CartProvider } from "./context/CartContext.jsx";
@@ -9,12 +10,14 @@ import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <BrowserRouter>
-    <AuthProvider>
-      <CurrencyProvider>
-        <CartProvider>
-          <App />
-        </CartProvider>
-      </CurrencyProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <CurrencyProvider>
+          <CartProvider>
+            <App />
+          </CartProvider>
+        </CurrencyProvider>
+      </AuthProvider>
+    </ThemeProvider>
   </BrowserRouter>
 );

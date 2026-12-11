@@ -456,3 +456,56 @@ button { font-family: inherit; cursor: pointer; }
 .profile-card { padding: 24px; background: #0d0d0f; border: 1px solid var(--border); border-radius: 14px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .profile-card .page-head { width: 100%; margin-bottom: 8px; }
 .profile-sub { font-size: 1.4rem; margin: 32px 0 16px; color: var(--primary); }
+/* ===== Light mode ===== */
+.theme-toggle {
+  width: 36px; height: 36px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; font-size: 1rem; line-height: 1;
+}
+.theme-toggle:hover { border-color: var(--primary); }
+
+body { transition: background .2s, color .2s; }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --border: #e4e4e7;
+  --text: #111113;
+  --muted: #5b5b66;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Surfaces that were hard-coded dark */
+[data-theme="light"] .navbar { background: rgba(255, 255, 255, .88); }
+[data-theme="light"] .hero { background: linear-gradient(110deg, #fff4ea 30%, #ffd9b8 100%); }
+[data-theme="light"] .hero p { color: #3f3f46; }
+
+[data-theme="light"] .card,
+[data-theme="light"] .form-card,
+[data-theme="light"] .cart-item,
+[data-theme="light"] .summary,
+[data-theme="light"] .order-card,
+[data-theme="light"] .stat,
+[data-theme="light"] .data-table,
+[data-theme="light"] .specs table { background: #ffffff; }
+
+[data-theme="light"] .card-img,
+[data-theme="light"] .detail-img { background: #ececef; }
+
+[data-theme="light"] .form-card input,
+[data-theme="light"] .form-card select,
+[data-theme="light"] .form-card textarea,
+[data-theme="light"] .filters input,
+[data-theme="light"] .filters select,
+[data-theme="light"] .qty-row select,
+[data-theme="light"] .qty-box button,
+[data-theme="light"] .data-table select,
+[data-theme="light"] .currency-select,
+[data-theme="light"] .tab { background: #f4f4f6; color: var(--text); }
+
+[data-theme="light"] .detail-desc,
+[data-theme="light"] .info-body { color: #3f3f46; }
+
+[data-theme="light"] .alert.success { background: #e7f8ee; color: #146c3b; border-color: #b6e6c9; }
+[data-theme="light"] .alert.error   { background: #fdeaea; color: #a12626; border-color: #f2c1c1; }

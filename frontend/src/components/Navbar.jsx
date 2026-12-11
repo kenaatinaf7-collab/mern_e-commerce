@@ -2,13 +2,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { useCurrency } from "../context/CurrencyContext.jsx";
-
+import { useTheme } from "../context/ThemeContext.jsx";
 export default function Navbar() {
   const { user, logout } = useAuth();
   const { count } = useCart();
   const { currency, changeCurrency } = useCurrency();
   const navigate = useNavigate();
-
+const { theme, toggleTheme } = useTheme();
   const handleLogout = () => {
     logout();
     navigate("/");
@@ -31,6 +31,14 @@ export default function Navbar() {
             onChange={(e) => changeCurrency(e.target.value)}
             aria-label="Currency"
           >
+            <button
+  className="theme-toggle"
+  onClick={toggleTheme}
+  aria-label="Toggle dark or light mode"
+  title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+>
+  {theme === "dark" ? "☀️" : "🌙"}
+</button>
             <option value="USD">USD ($)</option>
             <option value="ETB">ETB (Br)</option>
           </select>
