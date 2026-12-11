@@ -19,7 +19,7 @@ export default function MyOrders() {
       .get(`${API}/api/orders/mine`, {
         headers: { Authorization: `Bearer ${user.token}` },
       })
-      .then((res) => setOrders(res.data))
+      .then((res) => setOrders(Array.isArray(res.data) ? res.data : []))
       .catch(() => setError("Could not load your orders."))
       .finally(() => setLoading(false));
   }, [user]);
@@ -49,41 +49,49 @@ export default function MyOrders() {
       )}
 
       <div className="order-list">
-        {orders.map((o) => (
-          <article className="order-card" key={o._id}>
-            <header className="order-head">
-              <div>
-                <span className="muted small">Order</span>
-                <strong className="order-id">#{o._id.slice(-6).toUpperCase()}</strong>
-              </div>
-              <div>
-                <span className="muted small">Placed</span>
-                <strong>{new Date(o.createdAt).toLocaleDateString()}</strong>
-              </div>
-              <div>
-                <span className="muted small">Total</span>
-                <strong>{format(o.totalPrice)}</strong>
-              </div>
-              <span className={`status ${o.status.toLowerCase()}`}>{o.status}</span>
-            </header>
+        {orders.map((o) => {
+          // Older orders may use different field names, so every field has a fallback
+          const items = o.orderItems || o.items || [];
+          const status = o.status || "Pending";
+          const address = o.shippingAddress || {};
 
-            <ul className="order-items">
-              {o.orderItems.map((i, idx) => (
-                <li key={idx}>
-                  <img src={i.image} alt="" />
-                  <span className="order-item-name">{i.name}</span>
-                  <span className="muted">× {i.qty}</span>
-                  <span>{format(i.price * i.qty)}</span>
-                </li>
-              ))}
-            </ul>
+          return (
+            <article className="order-card" key={o._id}>
+              <header className="order-head">
+                <div>
+                  <span className="muted small">Order</span>
+                  <strong className="order-id">#{String(o._id).slice(-6).toUpperCase()}</strong>
+                </div>
+                <div>
+                  <span className="muted small">Placed</span>
+                  <strong>{o.createdAt ? new Date(o.createdAt).toLocaleDateString() : "-"}</strong>
+                </div>
+                <div>
+                  <span className="muted small">Total</span>
+                  <strong>{format(o.totalPrice || 0)}</strong>
+                </div>
+                <span className={`status ${status.toLowerCase()}`}>{status}</span>
+              </header>
 
-            <footer className="muted small">
-              Ship to: {o.shippingAddress.address}, {o.shippingAddress.city}
-              {" · "}Payment: {o.paymentMethod}
-            </footer>
-          </article>
-        ))}
+              <ul className="order-items">
+                {items.map((i, idx) => (
+                  <li key={idx}>
+                    <img src={i.image} alt="" />
+                    <span className="order-item-name">{i.name}</span>
+                    <span className="muted">× {i.qty}</span>
+                    <span>{format((i.price || 0) * (i.qty || 0))}</span>
+                  </li>
+                ))}
+                {items.length === 0 && <li className="muted">No item details.</li>}
+              </ul>
+
+              <footer className="muted small">
+                Ship to: {address.address || "-"}, {address.city || "-"}
+                {" · "}Payment: {o.paymentMethod || "-"}
+              </footer>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
