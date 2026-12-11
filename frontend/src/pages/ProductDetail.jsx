@@ -2,12 +2,15 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 import { useCart } from "../context/CartContext.jsx";
+import { useCurrency } from "../context/CurrencyContext.jsx";
+import Reviews from "../components/Reviews.jsx";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 export default function ProductDetail() {
   const { id } = useParams();
   const { addToCart } = useCart();
+  const { format } = useCurrency();
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -54,7 +57,7 @@ export default function ProductDetail() {
         <div className="detail-info">
           {product.brand && <span className="chip">{product.brand}</span>}
           <h1>{product.name}</h1>
-          <p className="price big">₹{product.price}</p>
+          <p className="price big">{format(product.price)}</p>
 
           <p className={inStock ? "stock ok" : "stock out"}>
             {inStock ? `In stock (${product.countInStock})` : "Out of stock"}
@@ -96,6 +99,8 @@ export default function ProductDetail() {
           </table>
         </div>
       )}
+
+      <Reviews productId={product._id} />
     </section>
   );
 }
