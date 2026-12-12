@@ -545,3 +545,6 @@ body { transition: background .2s, color .2s; }
 .verified { color: #6ee7a0; font-size: .8rem; font-weight: 600; }
 .review-delete { align-self: flex-start; background: none; border: none; color: var(--danger); font-size: .85rem; padding: 0; }
 .review-link { color: var(--primary); font-weight: 600; }
+/* Rating on product cards */
+.card-rating { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+.card-rating .stars { font-size: .95rem; }

@@ -1,5 +1,6 @@
 const express = require('express');
 const Product = require('../models/Product');
+const Review = require('../models/Review');
 const { protect, adminOnly } = require('../middleware/auth');
 
 const router = express.Router();
@@ -17,7 +18,24 @@ router.get('/', async (req, res) => {
     const products = await Product.find(filter)
       .sort({ createdAt: -1 })
       .limit(Number(limit) || 0);
-    res.json(products);
+
+    // Attach the average rating and review count to every product
+    const stats = await Review.aggregate([
+      { $match: { product: { $in: products.map((p) => p._id) } } },
+      { $group: { _id: '$product', avg: { $avg: '$rating' }, count: { $sum: 1 } } },
+    ]);
+    const byProduct = new Map(stats.map((s) => [String(s._id), s]));
+
+    res.json(
+      products.map((p) => {
+        const s = byProduct.get(String(p._id));
+        return {
+          ...p.toJSON(),
+          rating: s ? Math.round(s.avg * 10) / 10 : 0,
+          numReviews: s ? s.count : 0,
+        };
+      })
+    );
   } catch (err) {
     console.error(err.message);
     res.status(500).json({ message: 'Server error' });
