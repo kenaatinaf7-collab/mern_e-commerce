@@ -561,3 +561,5 @@ body { transition: background .2s, color .2s; }
 }
 .heart-btn:hover { transform: scale(1.12); }
 .heart-btn.on { color: #ff4d6d; }
+[data-theme="light"] .navbar { background: #ffffff; }
+.navbar { background: var(--bg); }
