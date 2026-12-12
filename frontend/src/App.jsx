@@ -18,7 +18,7 @@ import MyOrders from "./pages/MyOrders.jsx";
 import Profile from "./pages/Profile.jsx";
 import EditProduct from "./pages/EditProduct.jsx";
 import { About, ReturnPolicy, Disclaimer, Contact, NotFound } from "./pages/InfoPages.jsx";
-
+import Wishlist from "./pages/Wishlist.jsx";
 export default function App() {
   return (
     <>
@@ -46,6 +46,7 @@ export default function App() {
           <Route path="/admin/users" element={<AdminRoute><UserDirectory /></AdminRoute>} />
           <Route path="/admin/add-product" element={<AdminRoute><AddProduct /></AdminRoute>} />
           <Route path="/admin/edit-product/:id" element={<AdminRoute><EditProduct /></AdminRoute>} />
+<Route path="/wishlist" element={<Wishlist />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>

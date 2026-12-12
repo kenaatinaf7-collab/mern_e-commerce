@@ -9,7 +9,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
-
+app.use('/api/wishlist', require('./routes/wishlist'));
 // Stop the server early if the secret is missing or too weak
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 16) {
   console.error('JWT_SECRET is missing or too short (use at least 16 characters).');

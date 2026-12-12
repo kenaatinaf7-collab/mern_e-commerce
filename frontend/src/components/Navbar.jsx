@@ -3,10 +3,12 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { useCurrency } from "../context/CurrencyContext.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
+import { useWishlist } from "../context/WishlistContext.jsx";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const { count } = useCart();
+  const { count: wishCount } = useWishlist();
   const { currency, changeCurrency } = useCurrency();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
@@ -48,6 +50,7 @@ export default function Navbar() {
 
           {user ? (
             <>
+              <Link to="/wishlist">♡ Wishlist{wishCount > 0 ? ` (${wishCount})` : ""}</Link>
               <Link to="/profile">Hi, {user.name}</Link>
               <Link to="/orders">My Orders</Link>
               {user.role === "admin" && <Link to="/admin">Admin</Link>}
