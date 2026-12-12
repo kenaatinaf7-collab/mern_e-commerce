@@ -14,6 +14,9 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, minlength: 6, select: false },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
     wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Product' }],
+    // Password reset (the token is stored hashed)
+    resetPasswordToken: { type: String, select: false },
+    resetPasswordExpires: { type: Date, select: false },
   },
   { timestamps: true }
 );
