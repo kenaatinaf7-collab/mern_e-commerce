@@ -1,6 +1,7 @@
 const express = require('express');
 const Order = require('../models/Order');
 const Product = require('../models/Product');
+const Coupon = require('../models/Coupon');
 const sendOrderEmail = require('../utils/sendOrderEmail');
 const { protect, adminOnly } = require('../middleware/auth');
 
@@ -30,13 +31,31 @@ router.post('/', protect, async (req, res) => {
       totalPrice += p.price * qty;
     }
 
+    // Apply the coupon on the server (the discount is never taken from the client)
+    let discount = 0;
+    let appliedCoupon = null;
+    if (req.body.couponCode) {
+      appliedCoupon = await Coupon.findValid(req.body.couponCode);
+      if (!appliedCoupon) {
+        return res.status(400).json({ message: 'This coupon is not valid.' });
+      }
+      discount = Math.round(totalPrice * appliedCoupon.percent) / 100;
+      totalPrice = Math.round((totalPrice - discount) * 100) / 100;
+    }
+
     const order = await Order.create({
       user: req.user._id,
       orderItems,
       shippingAddress,
       paymentMethod,
       totalPrice,
+      discount,
+      couponCode: appliedCoupon ? appliedCoupon.code : undefined,
     });
+
+    if (appliedCoupon) {
+      await Coupon.updateOne({ _id: appliedCoupon._id }, { $inc: { used: 1 } });
+    }
 
     for (const item of orderItems) {
       await Product.findByIdAndUpdate(item.product, { $inc: { countInStock: -item.qty } });
@@ -69,6 +88,7 @@ router.put('/:id/status', protect, adminOnly, async (req, res) => {
     if (!allowed.includes(req.body.status)) {
       return res.status(400).json({ message: 'Invalid status' });
     }
+
     const order = await Order.findById(req.params.id);
     if (!order) return res.status(404).json({ message: 'Order not found' });
 

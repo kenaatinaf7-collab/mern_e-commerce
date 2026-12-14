@@ -21,7 +21,8 @@ import { About, ReturnPolicy, Disclaimer, Contact, NotFound } from "./pages/Info
 import Wishlist from "./pages/Wishlist.jsx";
 import ForgotPassword from "./pages/ForgotPassword.jsx";
 import ResetPassword from "./pages/ResetPassword.jsx";
-export default function App() {
+export default function App() 
+import ManageCoupons from "./pages/ManageCoupons.jsx";{
   return (
     <>
       <Navbar />
@@ -51,6 +52,14 @@ export default function App() {
 <Route path="/forgot-password" element={<ForgotPassword />} />
 <Route path="/reset-password/:token" element={<ResetPassword />} />
 <Route path="/wishlist" element={<Wishlist />} />
+<Route
+  path="/admin/coupons"
+  element={
+    <AdminRoute>
+      <ManageCoupons />
+    </AdminRoute>
+  }
+/>
 
           <Route path="*" element={<NotFound />} />
         </Routes>

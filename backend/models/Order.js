@@ -23,6 +23,8 @@ const orderSchema = new mongoose.Schema(
     },
     paymentMethod: { type: String, default: 'Cash on Delivery' },
     totalPrice: { type: Number, required: true, min: 0 },
+    discount: { type: Number, default: 0 },
+couponCode: { type: String },
     status: {
       type: String,
       enum: ['Pending', 'Shipped', 'Delivered', 'Cancelled'],

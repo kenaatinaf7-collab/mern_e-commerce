@@ -566,3 +566,24 @@ body { transition: background .2s, color .2s; }
 /* Load more */
 .load-more { display: flex; justify-content: center; margin: -32px 0 64px; }
 .load-more .btn-outline { margin-top: 0; padding: 12px 28px; }
+/* Coupons */
+.coupon-form { display: flex; gap: 8px; }
+.coupon-form input {
+  flex: 1; min-width: 0; padding: 11px 12px;
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px; font: inherit;
+}
+.coupon-form input:focus { outline: none; border-color: var(--primary); }
+.coupon-form button {
+  padding: 0 16px; border: none; border-radius: 10px; font-weight: 700;
+  color: #fff; background: var(--primary);
+}
+.coupon-applied {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 10px 12px; border: 1px dashed var(--primary); border-radius: 10px; color: var(--primary); font-weight: 600;
+}
+.coupon-applied button { background: none; border: none; color: var(--muted); font-size: .85rem; text-decoration: underline; }
+.coupon-msg { font-size: .85rem; }
+.coupon-msg.success { color: #6ee7a0; }
+.coupon-msg.error { color: var(--danger); }
+.discount-row { color: #6ee7a0; }

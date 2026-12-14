@@ -10,7 +10,7 @@ const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 export default function Checkout() {
   const { user } = useAuth();
-  const { items, total, clearCart } = useCart();
+  const { items, total, discount, finalTotal, coupon, setCoupon, clearCart } = useCart();
   const { format } = useCurrency();
 
   const [form, setForm] = useState({ address: "", city: "", phone: "" });
@@ -31,13 +31,17 @@ export default function Checkout() {
           items: items.map((i) => ({ product: i.product._id, qty: i.qty })),
           shippingAddress: form,
           paymentMethod: "Cash on Delivery",
+          couponCode: coupon?.code,
         },
         { headers: { Authorization: `Bearer ${user.token}` } }
       );
       clearCart();
       setOrderId(data._id);
     } catch (err) {
-      setError(err.response?.data?.message || "Could not place the order.");
+      const message = err.response?.data?.message || "Could not place the order.";
+      // An expired or used-up coupon is removed so the customer can try again
+      if (message === "This coupon is not valid.") setCoupon(null);
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -99,9 +103,22 @@ export default function Checkout() {
             <span>{format(product.price * qty)}</span>
           </div>
         ))}
+
+        {discount > 0 && (
+          <>
+            <div className="summary-row">
+              <span>Subtotal</span>
+              <span>{format(total)}</span>
+            </div>
+            <div className="summary-row discount-row">
+              <span>Coupon {coupon.code} (−{coupon.percent}%)</span>
+              <span>−{format(discount)}</span>
+            </div>
+          </>
+        )}
         <div className="summary-row total">
           <span>Total</span>
-          <span>{format(total)}</span>
+          <span>{format(finalTotal)}</span>
         </div>
 
         <button type="submit" className="submit-btn" disabled={loading}>
