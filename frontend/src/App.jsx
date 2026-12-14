@@ -13,6 +13,7 @@ import Checkout from "./pages/Checkout.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
 import ManageOrders from "./pages/ManageOrders.jsx";
 import ManageProducts from "./pages/ManageProducts.jsx";
+import ManageCoupons from "./pages/ManageCoupons.jsx";
 import UserDirectory from "./pages/UserDirectory.jsx";
 import MyOrders from "./pages/MyOrders.jsx";
 import Profile from "./pages/Profile.jsx";
@@ -21,8 +22,8 @@ import { About, ReturnPolicy, Disclaimer, Contact, NotFound } from "./pages/Info
 import Wishlist from "./pages/Wishlist.jsx";
 import ForgotPassword from "./pages/ForgotPassword.jsx";
 import ResetPassword from "./pages/ResetPassword.jsx";
-export default function App() 
-import ManageCoupons from "./pages/ManageCoupons.jsx";{
+
+export default function App() {
   return (
     <>
       <Navbar />
@@ -37,6 +38,9 @@ import ManageCoupons from "./pages/ManageCoupons.jsx";{
           <Route path="/profile" element={<Profile />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password/:token" element={<ResetPassword />} />
+          <Route path="/wishlist" element={<Wishlist />} />
 
           <Route path="/about" element={<About />} />
           <Route path="/returns" element={<ReturnPolicy />} />
@@ -49,17 +53,7 @@ import ManageCoupons from "./pages/ManageCoupons.jsx";{
           <Route path="/admin/users" element={<AdminRoute><UserDirectory /></AdminRoute>} />
           <Route path="/admin/add-product" element={<AdminRoute><AddProduct /></AdminRoute>} />
           <Route path="/admin/edit-product/:id" element={<AdminRoute><EditProduct /></AdminRoute>} />
-<Route path="/forgot-password" element={<ForgotPassword />} />
-<Route path="/reset-password/:token" element={<ResetPassword />} />
-<Route path="/wishlist" element={<Wishlist />} />
-<Route
-  path="/admin/coupons"
-  element={
-    <AdminRoute>
-      <ManageCoupons />
-    </AdminRoute>
-  }
-/>
+          <Route path="/admin/coupons" element={<AdminRoute><ManageCoupons /></AdminRoute>} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>
