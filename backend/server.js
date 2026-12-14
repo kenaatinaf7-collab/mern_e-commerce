@@ -1,15 +1,11 @@
 require('dotenv').config();
-
-// Fix for "querySrv ECONNREFUSED": use public DNS servers for the SRV lookup
-const dns = require('dns');
-dns.setServers(['8.8.8.8', '1.1.1.1']);
-
+require('dns').setServers(['8.8.8.8', '1.1.1.1']); // helps when the network blocks the Atlas DNS lookup
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
-app.use('/api/wishlist', require('./routes/wishlist'));
+
 // Stop the server early if the secret is missing or too weak
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 16) {
   console.error('JWT_SECRET is missing or too short (use at least 16 characters).');
@@ -18,7 +14,7 @@ if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 16) {
 
 const app = express();
 
-// Needed on Render/Vercel so rate limiting sees the real client IP
+// Needed on Render so rate limiting sees the real client IP
 app.set('trust proxy', 1);
 
 // Security headers
@@ -33,7 +29,7 @@ const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
 app.use(
   cors({
     origin: (origin, cb) => {
-      // allow tools like REST Client (no origin) and listed frontends
+      // allow tools like REST Client (no origin) and the listed frontends
       if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
       cb(new Error('Not allowed by CORS'));
     },
@@ -67,9 +63,9 @@ const MONGO_URI =
   process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/electronics-store';
 
 mongoose
-  .connect(MONGO_URI, { serverSelectionTimeoutMS: 15000 })
+  .connect(MONGO_URI)
   .then(() => console.log('MongoDB Connected Successfully!'))
-  .catch((err) => console.log('DB Connection Error: ', err.message));
+  .catch((err) => console.log('DB Connection Error: ', err));
 
 app.get('/', (req, res) => res.send('ShopNest API running'));
 
@@ -80,6 +76,9 @@ app.use('/api/orders', require('./routes/orders'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/upload', require('./routes/upload'));
 app.use('/api/reviews', require('./routes/reviews'));
+app.use('/api/wishlist', require('./routes/wishlist'));
+app.use('/api/coupons', require('./routes/coupons'));
+
 // Unknown API route
 app.use('/api', (req, res) => res.status(404).json({ message: 'Route not found' }));
 
@@ -94,4 +93,3 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-app.use('/api/coupons', require('./routes/coupons'));
