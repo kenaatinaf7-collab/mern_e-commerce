@@ -563,3 +563,6 @@ body { transition: background .2s, color .2s; }
 .heart-btn.on { color: #ff4d6d; }
 [data-theme="light"] .navbar { background: #ffffff; }
 .navbar { background: var(--bg); }
+/* Load more */
+.load-more { display: flex; justify-content: center; margin: -32px 0 64px; }
+.load-more .btn-outline { margin-top: 0; padding: 12px 28px; }

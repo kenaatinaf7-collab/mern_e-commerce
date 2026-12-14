@@ -3,6 +3,7 @@ import axios from "axios";
 import ProductCard from "../components/ProductCard.jsx";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const PAGE_SIZE = 12;
 
 export default function Shop() {
   const [products, setProducts] = useState([]);
@@ -13,6 +14,7 @@ export default function Shop() {
   const [category, setCategory] = useState("");
   const [brand, setBrand] = useState("");
   const [sort, setSort] = useState("newest");
+  const [shown, setShown] = useState(PAGE_SIZE);
 
   useEffect(() => {
     axios
@@ -21,6 +23,11 @@ export default function Shop() {
       .catch(() => setError("Could not load products. Is the backend running?"))
       .finally(() => setLoading(false));
   }, []);
+
+  // Start again from the first page whenever a filter changes
+  useEffect(() => {
+    setShown(PAGE_SIZE);
+  }, [search, category, brand, sort]);
 
   // Filter options are built from the products that exist
   const categories = useMemo(
@@ -86,7 +93,10 @@ export default function Shop() {
 
       {!loading && !error && (
         <>
-          <p className="muted result-count">{visible.length} products</p>
+          <p className="muted result-count">
+            Showing {Math.min(shown, visible.length)} of {visible.length} products
+          </p>
+
           {visible.length === 0 ? (
             <div className="empty">
               <p>No products found.</p>
@@ -95,11 +105,21 @@ export default function Shop() {
               </button>
             </div>
           ) : (
-            <div className="grid">
-              {visible.map((p) => (
-                <ProductCard key={p._id} product={p} />
-              ))}
-            </div>
+            <>
+              <div className="grid">
+                {visible.slice(0, shown).map((p) => (
+                  <ProductCard key={p._id} product={p} />
+                ))}
+              </div>
+
+              {shown < visible.length && (
+                <div className="load-more">
+                  <button className="btn-outline" onClick={() => setShown((n) => n + PAGE_SIZE)}>
+                    Load more
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </>
       )}
